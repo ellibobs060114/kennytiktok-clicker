@@ -68,6 +68,15 @@ header{display:flex;align-items:center;justify-content:space-between}
 #cr .bx{max-width:380px;background:#0004;border:1px solid #ffffff66;border-radius:24px;padding:28px 22px;backdrop-filter:blur(10px)}
 #cr p{font-size:18px;font-weight:800;line-height:1.5;margin:0 0 22px;text-shadow:0 2px 0 #0003}
 #cr button{background:#fff;color:#2a1240;border:0;border-radius:20px;padding:12px 30px;font-size:16px;font-weight:900}
+#ad{gap:8px}
+#ad input{user-select:text;-webkit-user-select:text;width:100%;box-sizing:border-box;background:#0003;border:1px solid #ffffff66;color:#fff;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:700;outline:none}
+#ad input::placeholder{color:#ffffffaa}
+#ad .ab{background:#ffffff30;color:#fff;border:1px solid #ffffff66;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:800;text-align:left}
+#ad .ab.on{background:#fff;color:var(--ink)}
+#ad .ab:active{transform:scale(.98)}
+#adm{min-height:18px;text-align:center;font-size:13px;font-weight:800;text-shadow:0 1px 2px #0004}
+#ad h3{margin:0;text-align:center;font-size:15px;text-shadow:0 2px 0 #0003}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style></head><body>
 <div id="cr"><div class="bx"><p>This game was made by @JL.tiktok. @KennyTikTok41 has given permission for this game to be made.</p><button id="crb" type="button">Play</button></div></div>
 <canvas id="fx"></canvas><div id="bn"></div>
@@ -81,9 +90,9 @@ header{display:flex;align-items:center;justify-content:space-between}
 <div id="cap"><b>@kennytiktok41</b><div><em>♪ original sound - kennytiktok41 &nbsp; ♪ original sound - kennytiktok41</em></div></div></div></div>
 <div id="cb">COMBO<i><u id="cu"></u></i></div>
 <div class="row"><button class="b" id="rst">Reset</button></div>
-<div id="tb"><button class="on" data-t="0">Upgrades</button><button data-t="1">Awards</button><button data-t="2">Stats</button></div>
+<div id="tb"><button class="on" data-t="0">Upgrades</button><button data-t="1">Awards</button><button data-t="2">Stats</button><button data-t="3">🔒 Admin</button></div>
 <div class="pn on" id="p0"><div id="am">Buy <button class="on" data-n="1">x1</button><button data-n="5">x5</button><button data-n="25">x25</button></div><div id="ups" class="pn on"></div></div>
-<div class="pn" id="p1"></div><div class="pn" id="p2"></div>
+<div class="pn" id="p1"></div><div class="pn" id="p2"></div><div class="pn" id="ad"></div>
 </div>
 <script>
 (function(){var c=document.getElementById("cr");document.getElementById("crb").onclick=function(){c.classList.add("out");setTimeout(function(){c.remove()},450)}})();
@@ -120,7 +129,7 @@ const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e4?
 let amt=1;const costN=(u,i,n)=>Math.ceil(u.c*Math.pow(1.15,S.own[i])*(Math.pow(1.15,n)-1)/.15);
 const rank=f=>{let r=0;RK.forEach((k,i)=>{if(f>=k[0])r=i});return r};
 const bonus=()=>1+.05*S.ach.length;
-function base(){let t=1,c=0;UP.forEach((u,i)=>{if(u.k=="tap")t+=u.v*S.own[i];else c+=u.v*S.own[i]});return[t*bonus(),c*bonus()]}
+let AM=1;function base(){let t=1,c=0;UP.forEach((u,i)=>{if(u.k=="tap")t+=u.v*S.own[i];else c+=u.v*S.own[i]});return[t*bonus()*AM,c*bonus()*AM]}
 let combo=0,lastTap=0,fz=0,disp=S.f,curRk=rank(S.f);
 const cm=()=>1+Math.min(combo,100)/50,fm=()=>fz>0?7:1;
 let AC=null;
@@ -138,7 +147,7 @@ UP.forEach((u,i)=>{const b=document.createElement("button");b.className="u";b.id
 b.innerHTML='<div class="i">'+u.i+'</div><div class="t"><b>'+u.n+' <span id="o'+i+'"></span></b><span>'+u.d+'</span></div><div class="c" id="c'+i+'"></div>';
 b.onclick=()=>{const p=costN(u,i,amt);if(S.f>=p){S.f-=p;S.own[i]+=amt;snd(520,.12,"triangle");snd(780,.16,"triangle");vib(15);b.animate([{transform:"scale(1.05)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"});const r=b.getBoundingClientRect();burst(r.left+40,r.top+r.height/2,18);emo(r.left+40,r.top,u.i);render()}};box.appendChild(b)});
 document.querySelectorAll("#am button").forEach(b=>b.onclick=()=>{amt=+b.dataset.n;document.querySelectorAll("#am button").forEach(o=>o.classList.toggle("on",o==b));render()});
-document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb button").forEach(o=>o.classList.toggle("on",o==b));["p0","p1","p2"].forEach((p,i)=>$(p).classList.toggle("on",i==+b.dataset.t));snd(440,.06,"triangle",.04)});
+document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb button").forEach(o=>o.classList.toggle("on",o==b));["p0","p1","p2","ad"].forEach((p,i)=>$(p).classList.toggle("on",i==+b.dataset.t));snd(440,.06,"triangle",.04)});
 $("p1").innerHTML=AW.map((a,i)=>'<div class="aw" id="a'+i+'"><div class="i">'+a.i+'</div><div><b>'+a.n+'</b><span>'+a.d+' · +5% to all gains</span></div></div>').join("");
 function render(){const[t,c]=base();
 $("rate").textContent="+"+fmt(t*cm()*fm())+" per tap · "+(c%1?c.toFixed(1):fmt(c*fm()))+" per sec";
@@ -193,5 +202,32 @@ $("mu").onclick=()=>{S.mu=S.mu?0:1;render()};
 $("rst").onclick=()=>{const r=$("rst");if(r.dataset.s){S={f:0,tot:0,taps:0,best:0,vir:0,ach:[],own:UP.map(()=>0),pic:"",mu:S.mu};disp=0;curRk=0;r.textContent="Reset";delete r.dataset.s;render()}else{r.dataset.s=1;r.textContent="Tap again to confirm";setTimeout(()=>{delete r.dataset.s;r.textContent="Reset"},3000)}};
 function save(){try{localStorage.setItem("k41",JSON.stringify(S))}catch(e){}}
 setInterval(save,4000);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+
+(function(){
+const HASH=1190954664511254;
+const hh=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const ad=$("ad");let on=false;
+function add(n){S.f+=n;S.tot+=n;snd(660,.12,"triangle");burst(W/2,H/3,40);render();save()}
+function lockedView(){on=false;AM=1;ad.innerHTML='<h3>🔒 Admin access</h3><input id="apw" type="password" placeholder="Enter admin password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="ab" id="ago" style="text-align:center">Unlock</button><div id="adm"></div>';
+const go=()=>{const v=$("apw").value;if(hh(v)===HASH){on=true;unlocked();banner("👑 Admin unlocked",1800);snd(880,.2,"square",.05);snd(1180,.3,"square",.05)}else{$("adm").textContent="Wrong password";$("apw").value="";$("apw").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:250});snd(180,.25,"sawtooth",.05)}};
+$("ago").onclick=go;$("apw").onkeydown=e=>{if(e.key==="Enter")go()}}
+function unlocked(){
+ad.innerHTML='<h3>👑 Admin powers</h3>'+
+'<button class="ab" data-a="k">➕ +1,000 followers</button>'+
+'<button class="ab" data-a="m">➕ +1 million followers</button>'+
+'<button class="ab" data-a="b">➕ +1 billion followers</button>'+
+'<button class="ab" data-a="u">🛒 +10 of every upgrade</button>'+
+'<button class="ab" data-a="f">🔥 Start Viral Frenzy (x7, 15s)</button>'+
+'<button class="ab" data-a="x">⚡ Gains x10: <span id="xs">OFF</span></button>'+
+'<button class="ab" data-a="l" style="text-align:center">🔒 Lock admin</button>';
+ad.querySelectorAll(".ab").forEach(b=>b.onclick=()=>{if(!on)return;const a=b.dataset.a;
+if(a=="k")add(1e3);else if(a=="m")add(1e6);else if(a=="b")add(1e9);
+else if(a=="u"){S.own=S.own.map(o=>o+10);snd(520,.12,"triangle");burst(W/2,H/3,40);render();save()}
+else if(a=="f"){fz=15;document.body.classList.add("fz");burst(W/2,H/3,70);snd(880,.3,"sawtooth",.05);banner("🔥 VIRAL FRENZY x7!",2000)}
+else if(a=="x"){AM=AM==1?10:1;$("xs").textContent=AM==1?"OFF":"ON";b.classList.toggle("on",AM!=1);render()}
+else if(a=="l"){lockedView();banner("Admin locked",1200)}})}
+lockedView();
+})();
 render();requestAnimationFrame(frame);
 </script></body></html>
